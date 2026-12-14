@@ -3148,7 +3148,7 @@
       margin-bottom: 10px;
     }
 
-    /* Улучшенные ячейки таймера ожидания до 15 декабря 08:00 */
+    /* Улучшенные ячейки таймера ожидания до 15 декабря 20:00 */
     .prelaunch-box {
       padding: 18px 14px 16px;
       margin-bottom: 14px;
@@ -5072,7 +5072,7 @@
         </svg>
       </div>
 
-      <!-- Блок ожидания до 15 декабря 08:00 (пока дата не наступила — ничего нельзя нажать) -->
+      <!-- Блок ожидания до 15 декабря 20:00 (пока дата не наступила — ничего нельзя нажать) -->
       <div class="prelaunch-box hidden" id="prelaunchBox">
         <p class="prelaunch-lead">Твой новогодний сюрприз уже бережно спрятан под морозной печатью. Возвращайся сюда 15 декабря — и здесь откроется твоя зимняя сказка 🤍</p>
         <div class="prelaunch-timer-label">✦ До открытия осталось ✦</div>
@@ -5094,7 +5094,7 @@
             <div class="prelaunch-unit" id="preSecsUnit">секунд</div>
           </div>
         </div>
-        <div class="prelaunch-locked-pill">🔒 Откроется 15 декабря в 08:00 ❄</div>
+        <div class="prelaunch-locked-pill">🔒 Откроется 15 декабря в 20:00 ❄</div>
       </div>
 
       <div class="entry-letter-frame" id="entryLetterFrame">
@@ -5451,10 +5451,10 @@
 
   <script>
     const SHOW_DEMO_PANEL = true;
-    const LOCK_UNTIL_START_DATE = true; // До 15 декабря 08:00 открыт только таймер, ничего нельзя сделать
+    const LOCK_UNTIL_START_DATE = true; // До 15 декабря 20:00 открыт только таймер, ничего нельзя сделать
 
     // Расписание этапов (глав): старт 15 декабря, далее 20, 25, 30 декабря, главный подарок 31 декабря
-    const GIFT_START_DATE = new Date(2026, 11, 15, 8, 0, 0);
+    const GIFT_START_DATE = new Date(2026, 11, 15, 20, 0, 0);
     const FINAL_GIFT_DATE = new Date(2026, 11, 31, 8, 0, 0);
 
     function isPrelaunchLocked() {
@@ -5467,10 +5467,10 @@
         roman: "I",
         shortName: "Глава I",
         title: "Морозное начало",
-        unlockDate: new Date(2026, 11, 15, 8, 0, 0),  // Открывается 15 декабря в 08:00
-        scheduleDate: new Date(2026, 11, 15, 8, 0, 0),
-        unlockLabel: "15 дек · 08:00",
-        unlockDateFull: "15 декабря в 08:00",
+        unlockDate: new Date(2026, 11, 15, 20, 0, 0),  // Открывается 15 декабря в 20:00
+        scheduleDate: new Date(2026, 11, 15, 20, 0, 0),
+        unlockLabel: "15 дек · 20:00",
+        unlockDateFull: "15 декабря в 20:00",
         tasks: ["Пазл 5×5", "Новогодние пары", "Созвездие"],
         rewardTitle: "Первый ключик твой ❄",
         rewardText: "Все 3 задания первой главы (Пазл, Новогодние пары и Созвездие) пройдены! Первый золотой ключик сияет у тебя в связке.",
@@ -6615,7 +6615,7 @@
         document.getElementById("preSecs").textContent = String(ps).padStart(2, "0");
         document.getElementById("preSecsUnit").textContent = declension(ps, ["секунда", "секунды", "секунд"]);
       } else if (wasPrelaunchLocked === true) {
-        // В полночь 15 декабря сайт автоматически разблокируется
+        // 15 декабря в 20:00 сайт автоматически разблокируется
         renderAllWeeks();
       }
       wasPrelaunchLocked = locked;
